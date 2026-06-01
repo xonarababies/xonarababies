@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Monochrome Auth Experience</title>
+  <style>
+    /* --- CSS RESET & THEME VARIABLES --- */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: #0b0b0b;
+      color: #ffffff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      padding: 16px;
+    }
+
+    /* Core Container Layout */
+    .auth-card {
+      background-color: #121212;
+      border: 1px solid #262626;
+      border-radius: 12px;
+      width: 850px;
+      max-width: 100%;
+      min-height: 520px;
+      display: flex;
+      overflow: hidden;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.7);
+    }
+
+    /* Dynamic Side Split Panels */
+    .panel {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 40px 60px;
+      transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* Left Aesthetic Welcome Block */
+    .info-panel {
+      background-color: #ffffff;
+      color: #000000;
+      justify-content: space-between;
+      align-items: flex-start;
+      position: relative;
+    }
+
+    .info-panel .brand {
+      font-size: 14px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+
+    .info-content h2 {
+      font-size: 36px;
+      font-weight: 700;
+      letter-spacing: -1px;
+      line-height: 1.1;
+      margin-bottom: 15px;
+    }
+
+    .info-content p {
+      font-size: 15px;
+      color: #666666;
+      line-height: 1.5;
+    }
+
+    /* Right Form Content Block */
+    .form-panel {
+      background-color: #121212;
+      position: relative;
+    }
+
+    /* Form wrappers for explicit state switching */
+    .form-wrapper {
+      display: none;
+      width: 100%;
+      animation: fadeIn 0.4s ease forwards;
+    }
+
+    .form-wrapper.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h1 {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      font-size: 14px;
+      color: #a3a3a3;
+      margin-bottom: 28px;
+    }
+
+    /* Input Fields Styling */
+    .input-group {
+      margin-bottom: 16px;
+      position: relative;
+    }
+
+    input {
+      width: 100%;
+      background-color: #1a1a1a;
+      border: 1px solid #333333;
+      color: #ffffff;
+      padding: 14px 16px;
+      border-radius: 6px;
+      font-size: 14px;
+      transition: all 0.2s ease;
+    }
+
+    input:focus {
+      outline: none;
+      border-color: #ffffff;
+      background-color: #222222;
+    }
+
+    /* Links & Utility Actions */
+    .form-options {
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 24px;
+    }
+
+    .forgot-link {
+      color: #a3a3a3;
+      font-size: 13px;
+      text-decoration: none;
+    }
+
+    .forgot-link:hover {
+      color: #ffffff;
+      text-decoration: underline;
+    }
+
+    /* Custom Black & White Buttons */
+    .btn {
+      width: 100%;
+      padding: 14px;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .btn-primary {
+      background-color: #ffffff;
+      border: 1px solid #ffffff;
+      color: #000000;
+    }
+
+    .btn-primary:hover {
+      background-color: #e5e5e5;
+      border-color: #e5e5e5;
+    }
+
+    .btn-outline {
+      background-color: transparent;
+      border: 1px solid #000000;
+      color: #000000;
+      margin-top: 20px;
+    }
+
+    .btn-outline:hover {
+      background-color: #000000;
+      color: #ffffff;
+    }
+
+    /* Switch links for layout control */
+    .switch-prompt {
+      text-align: center;
+      margin-top: 24px;
+      font-size: 14px;
+      color: #a3a3a3;
+    }
+
+    .switch-trigger {
+      color: #ffffff;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    /* --- RESPONSIVE MOBILE DISPLAY --- */
+    @media (max-width: 768px) {
+      body {
+        padding: 12px;
+      }
+
+      .auth-card {
+        flex-direction: column;
+        width: 100%;
+        max-width: 400px;
+        min-height: auto;
+      }
+
+      /* Hide the left information graphical block on mobile */
+      .info-panel {
+        display: none;
+      }
+
+      .panel {
+        padding: 40px 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="auth-card">
+    
+    <div class="panel info-panel">
+      <div class="brand">// CORE SYSTEM</div>
+      <div class="info-content" id="infoPanelContent">
+        <h2>Access the platform.</h2>
+        <p>Log into your existing terminal console profile to manage configuration parameters.</p>
+      </div>
+      <div></div> </div>
+
+    <div class="panel form-panel">
+
+      <div class="form-wrapper active" id="signInWrapper">
+        <form id="signInForm" action="#">
+          <h1>Sign In</h1>
+          <p class="subtitle">Please enter your parameters</p>
+          
+          <div class="input-group">
+            <input type="email" placeholder="Email Address" required />
+          </div>
+          <div class="input-group">
+            <input type="password" placeholder="Password" required />
+          </div>
+          
+          <div class="form-options">
+            <a href="#" class="forgot-link">Forgot password?</a>
+          </div>
+
+          <button type="submit" class="btn btn-primary">Execute Login</button>
+          
+          <p class="switch-prompt">
+            New user? <span class="switch-trigger" id="switchToSignUp">Register Account</span>
+          </p>
+        </form>
+      </div>
+
+      <div class="form-wrapper" id="signUpWrapper">
+        <form id="signUpForm" action="#">
+          <h1>Create Account</h1>
+          <p class="subtitle">Setup your secure profile identity</p>
+          
+          <div class="input-group">
+            <input type="text" placeholder="Full Name" required />
+          </div>
+          <div class="input-group">
+            <input type="email" placeholder="Email Address" required />
+          </div>
+          <div class="input-group">
+            <input type="password" placeholder="Create Password" required />
+          </div>
+
+          <button type="submit" class="btn btn-primary">Create Profile</button>
+          
+          <p class="switch-prompt">
+            Have an account? <span class="switch-trigger" id="switchToSignIn">Secure Login</span>
+          </p>
+        </form>
+      </div>
+
+    </div>
+
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const triggerSignUp = document.getElementById("switchToSignUp");
+      const triggerSignIn = document.getElementById("switchToSignIn");
+      
+      const signInWrapper = document.getElementById("signInWrapper");
+      const signUpWrapper = document.getElementById("signUpWrapper");
+      
+      const signInForm = document.getElementById("signInForm");
+      const signUpForm = document.getElementById("signUpForm");
+      
+      const infoPanelContent = document.getElementById("infoPanelContent");
+
+      // Dynamic side text configurations for desktop view
+      const textStates = {
+        signIn: `
+          <h2>Access the platform.</h2>
+          <p>Log into your existing terminal console profile to manage configuration parameters.</p>
+        `,
+        signUp: `
+          <h2>Begin the journey.</h2>
+          <p>Register a structural account identity parameters file to access network operations.</p>
+        `
+      };
+
+      // Toggles input validations strictly onto the currently visible window form panel
+      function manageFieldValidation(isSignUpActive) {
+        const signUpInputs = signUpForm.querySelectorAll("input");
+        const signInInputs = signInForm.querySelectorAll("input");
+
+        if (isSignUpActive) {
+          signUpInputs.forEach(i => i.disabled = false);
+          signInInputs.forEach(i => i.disabled = true);
+          infoPanelContent.innerHTML = textStates.signUp;
+        } else {
+          signUpInputs.forEach(i => i.disabled = true);
+          signInInputs.forEach(i => i.disabled = false);
+          infoPanelContent.innerHTML = textStates.signIn;
+        }
+      }
+
+      // Initialize default load state (Sign In mode)
+      manageFieldValidation(false);
+
+      // Transition Event Actions
+      triggerSignUp.addEventListener("click", () => {
+        signInWrapper.classList.remove("active");
+        signUpWrapper.classList.add("active");
+        manageFieldValidation(true);
+      });
+
+      triggerSignIn.addEventListener("click", () => {
+        signUpWrapper.classList.remove("active");
+        signInWrapper.classList.add("active");
+        manageFieldValidation(false);
+      });
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,722 @@
+/* Core Structural CSS Rules */
+html {
+    scroll-behavior: smooth;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+body {
+    background-color: #fcfcfc;
+    color: #111111;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* Primary Top Fixed Navigation Header Bar */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 24px;
+    background-color: #ffffff;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 64px;
+    z-index: 1000;
+}
+
+.menu-btn {
+    width: 24px;
+    height: 18px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    z-index: 1200;
+}
+
+.burger-line {
+    width: 100%;
+    height: 3px;
+    background-color: #000000; /* Default color (Black) */
+    /* background-color is included in the transition so it fades smoothly */
+    transition: transform 0.3s ease, opacity 0.2s ease, background-color 0.3s ease; 
+}
+
+/* --- Change the active colors here --- */
+
+.menu-btn.is-open .burger-line:nth-child(1) { 
+    transform: translateY(7.5px) rotate(45deg); 
+    background-color: #ffffff; /* New color when clicked */
+}
+
+.menu-btn.is-open .burger-line:nth-child(2) { 
+    opacity: 0; 
+}
+
+.menu-btn.is-open .burger-line:nth-child(3) { 
+    transform: translateY(-7.5px) rotate(-45deg); 
+    background-color: #ffffff; /* New color when clicked */
+}
+.logo {
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1200;
+    transition: color 0.3s ease;
+}
+
+.navbar.menu-active .logo { color: #ffffff; }
+.nav-utilities { display: flex; gap: 16px; z-index: 1200; }
+.utility-btn { background: none; border: none; cursor: pointer; }
+.utility-btn svg { width: 22px; height: 22px; fill: #000000; transition: fill 0.3s ease; }
+.navbar.menu-active .utility-btn svg { fill: #ffffff; }
+
+/* Sliding Drawer Overlay Panel */
+.dark-drawer {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background-color: #0d0f12;
+    z-index: 1100;
+    padding-top: 80px;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-20px);
+    transition: all 0.3s ease;
+    overflow-y: auto;
+}
+.dark-drawer.is-active { opacity: 1; visibility: visible; transform: translateY(0); }
+.drawer-content { max-width: 600px; margin: 0 auto; padding: 20px; }
+.accordion-item { display: flex; justify-content: space-between; align-items: center; padding: 20px 0; border-bottom: 1px solid #22262c; }
+.accordion-title { color: #ffffff; font-size: 18px; font-weight: 700; }
+
+/* Sliding Search Input Bar */
+.search-overlay {
+    position: absolute;
+    top: -64px;
+    left: 0;
+    width: 100%;
+    height: 64px;
+    background-color: #ffffff;
+    display: flex;
+    align-items: center;
+    padding: 0 24px;
+    transition: top 0.3s ease;
+    z-index: 1300;
+}
+.search-overlay.is-open { top: 0; }
+#searchInput { flex: 1; height: 100%; border: none; outline: none; font-size: 16px; }
+#closeSearchBtn { background: none; border: none; font-size: 28px; cursor: pointer; padding-left: 16px; }
+
+/* Sub Navigation Anchor Links Bar Container */
+.sub-navbar {
+    background-color: #ffffff;
+    border-top: 1px solid #eaeaea;
+    border-bottom: 1px solid #eaeaea;
+    position: fixed;
+    top: 64px;
+    left: 0;
+    width: 100%;
+    height: 48px;
+    z-index: 900;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+.sub-navbar::-webkit-scrollbar { display: none; }
+
+.sub-nav-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+    padding: 0 16px;
+    gap: 32px;
+    min-width: max-content;
+    margin: 0 auto;
+}
+
+.sub-nav-link {
+    text-decoration: none;
+    color: #000000;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 6px 0;
+    transition: opacity 0.2s ease;
+}
+.sub-nav-link:hover { opacity: 0.6; }
+.sub-nav-link.active { border-bottom: 2px solid #000000; }
+.sub-nav-link .arrow { font-size: 8px; color: #666666; }
+
+/* --- CORE PAGE BODY LAYOUT --- */
+.content-container {
+    margin-top: 112px; /* Shifts layout underneath fixed tool bars safely */
+    flex: 1;
+    width: 100%;
+}
+
+/* --- FULL-SIZE MODEL HERO IMAGE SECTION --- */
+.home-hero-section {
+    width:100%;
+    display: block;
+    box-shadow: inset 0 0 0 9999px rgba(255,255,255,0.1); /* Subtle light overlay for better text contrast */
+    scroll-margin-top: 120px;
+}
+
+.hero-image-wrapper {
+    position: relative;
+    width: 100%;
+    height: 100vh; /* Adjust viewport height to scale picture box larger or smaller */
+    background-color: #000000;
+    overflow: hidden;
+    
+}
+
+.hero-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Centers image framework without stretching proportions */
+    object-position: center 25%;
+    opacity: 0.85; /* Soft dark tone adjustment to feature typography overlay */
+}
+
+.hero-overlay-text {
+    position: absolute;
+    bottom: 40px;
+    left: 40px;
+    color: #ffffff;
+    max-width: 500px;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+}
+h1 {
+    font-size: 38px;
+    font-weight: 900;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: -1px;
+    color:red;
+}
+.hero-overlay-text h1 {
+    font-size: 38px;
+    font-weight: 900;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: -1px;
+}
+
+.hero-overlay-text p {
+    font-size: 16px;
+    opacity: 0.9;
+    line-height: 1.4;
+}
+
+
+/* XONARA Footer Custom Styles */
+.xonara-footer {
+  background-color: #0b0b0d; /* Deep charcoal/black */
+  color: #ffffff;
+  font-family: 'Urbanist', sans-serif;
+  padding: 5rem 2rem 2rem 2rem;
+  border-top: 1px solid #1c1c21;
+}
+
+.footer-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 3rem;
+  padding-bottom: 3rem;
+}
+
+/* Brand Styling */
+.footer-logo {
+  font-family: 'Syncopate', sans-serif; /* Bold, wide font */
+  font-weight: 700;
+  font-size: 2rem;
+  letter-spacing: 4px;
+  margin-bottom: 1rem;
+  background: linear-gradient(45deg, #ffffff, #ff0055);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.label-credit {
+  color: #a0a0aa;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.label-credit .highlight {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+
+
+/* Social & Fandom Section */
+.social-icons {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.social-icons a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  background-color: #141417;
+  border: 1px solid #222227;
+  border-radius: 4px;
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 0.85rem;
+  transition: all 0.3s ease;
+}
+
+.social-icons a:hover {
+  background-color: #ff0055;
+  border-color: #ff0055;
+  transform: translateY(-2px);
+}
+
+.fandom-call {
+  font-size: 0.85rem;
+  color: #71717a;
+}
+
+/* Bottom Bar */
+.footer-bottom {
+  max-width: 1200px;
+  margin: 0 auto;
+  border-top: 1px solid #141417;
+  padding-top: 2rem;
+  display: flex;
+  flex-direction: column;
+  sm-flex-direction: row; /* Handled via responsive layout */
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  font-size: 0.8rem;
+  color: #52525b;
+}
+
+.legal-links {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.legal-links a {
+  color: #52525b;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.legal-links a:hover {
+  color: #a0a0aa;
+}
+
+/* Simple Responsive Adjustment */
+@media (min-width: 640px) {
+  .footer-bottom {
+    flex-direction: row;
+  }
+}
+
+
+/* --- SITE SECTION WRAPPERS --- */
+.site-section {
+    width: 100%;
+    padding: 100px 24px;
+    border-bottom: 1px solid #eaeaea;
+    scroll-margin-top: 112px; 
+    box-sizing: border-box; /* Ensures padding doesn't cause horizontal overflow */
+    height: auto;           /* Lets backgrounds expand dynamically */
+    
+}
+
+#section-collection {
+    background-color: #f9f9f9;
+     padding: 190px 24px;
+    
+}
+
+/* Alternate dark background color section */
+#section-services {
+    background-color: #000000;
+    padding: 400px 24px;
+}
+
+#section-updates {
+    background-color: #ffffff;
+    padding: 400px 24px;
+}
+
+#section-contact {
+    background-color: #f9f9f9;
+    padding: 400px 24px;
+}
+
+/* --- SECTION CONTENT ALIGNMENT --- */
+.section-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+/* =======================================================
+   GLOBAL HEADER FONT FIX (Makes all section titles match)
+   ======================================================= */
+.section-inner h2 {
+    font-size: 36px;           /* Set this to your desired size (e.g. 36px or 42px) */
+    font-weight: 800;
+    letter-spacing: 1px;
+    margin-bottom: 16px;
+    text-transform: uppercase;
+    color: #000000;            /* Default dark color for light backgrounds */
+}
+
+.section-inner p {
+    font-size: 16px;
+    color: #666666;
+    max-width: 600px;
+    margin: 0 auto 30px auto;  /* Added margin-bottom to clear space before cards */
+    line-height: 1.6;
+}
+
+/* =======================================================
+   DARK BACKGROUND OVERWRITE (Fixes Music text invisibility)
+   ======================================================= */
+#section-services .section-inner h2 {
+    color: #ffffff;            /* Forces title to turn bright white on black background */
+}
+
+#section-services .section-inner p {
+    color: #b3b3b3;            /* Soft light gray description on black background */
+}
+
+/* --- MEMBER CARDS GRID --- */
+.gallery-container {
+    display: grid;
+    gap: 20px;          
+    padding: 16px;
+    max-width: 1400px;  
+    margin: 0 auto;     
+}
+
+.member-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center; 
+    text-align: center;
+}
+
+.member-card img {
+    width: 100%;
+    height: auto;       
+    aspect-ratio: 1 / 1; 
+    object-fit: cover;  
+    border-radius: 12px;
+    margin-bottom: 10px; 
+}
+
+.member-card h3 {
+    font-size: 1.1rem;
+    margin: 5px 0 2px 0;
+    color: #000000;      
+    font-weight: 700;
+}
+
+.member-card p {
+    font-size: 0.95rem;     /* Slightly optimized size */
+    margin: 0;
+    color: #666666;      
+    line-height: 1.4;
+}
+
+/* =======================================================
+   RESPONSIVE BREAKPOINTS (Mobile Adjustments)
+   ======================================================= */
+@media (max-width: 767px) {
+    .site-section {
+        padding: 60px 16px; /* Tighter padding so it looks great on phones */
+    }
+
+    .section-inner h2 {
+        font-size: 26px;    /* Perfectly scales titles down for smaller mobile screens */
+    }
+
+    .gallery-container {
+        grid-template-columns: repeat(2, 1fr); 
+        gap: 20px; 
+    }
+    
+    .member-card h3 {
+        font-size: 0.95rem; 
+    }
+    
+    .member-card p {
+        font-size: 0.8rem;
+    }
+}
+
+/* Windows / Desktop Screens: All 7 cards in 1 straight row */
+@media (min-width: 768px) {
+    .gallery-container {
+        grid-template-columns: repeat(7, 1fr); 
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* Footer Base Styles - White Background Minimalist Theme */
+.site-footer {
+  background-color: #000000;
+  color: #ffffff;
+  padding: 20px 24px 24px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  border-top: 1px solid #eaeaea;
+  box-sizing: border-box;
+}
+
+.site-footer *, 
+.site-footer *::before, 
+.site-footer *::after {
+  box-sizing: border-box;
+}
+
+/* Master Flexible Container */
+.footer-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-flow: row wrap; 
+  justify-content: space-between;
+  gap: 40px;
+}
+
+/* Flexible Section Sizing */
+.footer-section {
+  flex: 1 1 250px; 
+}
+
+.footer-left {
+  flex: 1.5 1 280px;
+}
+
+.footer-logo-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+h3 {
+    margin-bottom: 15px;
+}
+.footer-logo {
+  height: 40px;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+.brand-name {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin: 0;
+  letter-spacing: 0.5px;
+  color: #ffffff;
+}
+
+.brand-description {
+  color: #ffffff;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin: 0 0 16px 0;
+  max-width: 340px; 
+}
+
+.footer-email {
+  color: #0070f3;
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 500;
+  display: inline-block;
+  transition: color 0.2s ease;
+}
+
+.footer-email:hover {
+  color: #0051b3;
+  text-decoration: underline;
+}
+
+/* Center & Right Column Headings */
+.footer-section h4 {
+  font-size: 0.9rem;
+  margin-top: 0;
+  margin-bottom: 20px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #ffffff;
+  padding-bottom: 8px;
+}
+
+/* Flexbox Group List Styles */
+.social-links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column; 
+  gap: 12px;             
+}
+
+.social-links li {
+  margin: 0; 
+}
+
+.social-links a {
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 0.95rem;
+  display: inline-flex;
+  align-items: center;    
+  gap: 12px;              
+  padding: 4px 0;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.social-links a:hover {
+  color: #0070f3;
+  transform: translateX(4px); 
+}
+
+/* Precise Icon System Sizing */
+.icon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0; 
+  display: inline-block;
+  vertical-align: middle;
+}
+
+/* Bottom Copyright Bar */
+.footer-bottom {
+  text-align: center;
+  margin-top: 50px;
+  padding-top: 24px;
+  border-top: 1px solid #ffffff;
+  color: #ffffff;
+  font-size: 0.85rem;
+}
+
+/* --- RESPONSIVE VIEWPOTS (Windows Resizing & Mobile) --- */
+@media (max-width: 900px) {
+  .footer-container {
+    gap: 30px;
+  }
+}
+
+@media (max-width: 600px) {
+  .site-footer {
+    padding: 40px 20px 20px; 
+  }
+
+  .footer-container {
+    flex-direction: column; 
+    gap: 35px;
+  }
+  
+  .footer-section {
+    flex: 1 1 100%;
+    min-width: 100%;
+  }
+
+  .brand-description {
+    max-width: 100%; 
+  }
+  
+  .social-links a {
+    padding: 8px 0; /* Expanded touch zone targets for mobile browsers */
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* Responsive adjustments for narrow screen devices */
+@media(max-width: 768px) {
+    .sub-navbar { justify-content: flex-start; }
+    .sub-nav-wrapper { justify-content: flex-start; }
+    .hero-image-wrapper { height: 50vh; }
+    .hero-overlay-text { left: 24px; bottom: 24px; }
+    .hero-overlay-text h1 { font-size: 28px; }
+} 
